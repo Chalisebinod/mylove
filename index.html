@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --rose: #e63973;
+        --rose-soft: #fff0f5;
+        --dark: #2b2b2b;
+        --glass: rgba(255, 255, 255, 0.35);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #ffe6ef, #f7c6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+      }
+
+      /* CARD */
+      .card {
+        width: 100%;
+        max-width: 430px;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(14px);
+        border-radius: 28px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+        overflow: hidden;
+        animation: fadeUp 1s ease;
+        position: relative;
+      }
+
+      .hero {
+        height: 310px;
+        background: url("image3.jpeg") center/cover no-repeat;
+      }
+
+      .content {
+        padding: 28px 24px 36px;
+        text-align: center;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        color: var(--rose);
+        margin-bottom: 12px;
+      }
+
+      p {
+        font-size: 15px;
+        color: #444;
+        line-height: 1.7;
+        margin-bottom: 28px;
+      }
+
+      /* BUTTONS */
+      .buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 13px 30px;
+        border-radius: 999px;
+        border: none;
+        font-size: 15px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.35s ease;
+      }
+
+      .yes {
+        background: linear-gradient(135deg, #ff5c8a, #e63973);
+        color: white;
+        box-shadow: 0 10px 25px rgba(230, 57, 115, 0.45);
+      }
+
+      .yes:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      .no {
+        background: var(--glass);
+        color: var(--dark);
+        backdrop-filter: blur(8px);
+      }
+
+      .no:hover {
+        background: #fff;
+      }
+
+      /* RESULT */
+      .message {
+        display: none;
+        animation: fadeUp 0.8s ease;
+        margin-top: -300px;
+        position: relative;
+        z-index: 10;
+        padding-top: 0;
+      }
+
+      .result-image {
+        height: 210px;
+        border-radius: 20px;
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 20px;
+        position: relative;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(230, 57, 115, 0.2));
+        filter: brightness(0.75) saturate(0.9);
+      }
+
+      .poem {
+        font-style: italic;
+        font-size: 14px;
+        color: #666;
+        margin-top: 16px;
+      }
+
+      /* HEART ICON */
+      .heart {
+        width: 18px;
+        height: 18px;
+        fill: white;
+      }
+
+      /* PETALS */
+      .petal {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: radial-gradient(circle, #ff8fab, #ff477e);
+        border-radius: 50%;
+        opacity: 0.8;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        from {
+          transform: translateY(-10px) rotate(0deg);
+        }
+        to {
+          transform: translateY(900px) rotate(360deg);
+        }
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100px) scale(1);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(-200px) scale(0.8);
+          opacity: 0;
+        }
+      }
+
+      .love-float {
+        position: absolute;
+        font-size: 28px;
+        color: rgba(230, 57, 115, 0.7);
+        font-weight: bold;
+        font-family: "Playfair Display", serif;
+        animation: float 4s ease-in forwards;
+        pointer-events: none;
+        top: 50%;
+      }
+
+      .gap-message {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        color: white;
+        margin: 15px 0;
+        font-style: italic;
+        font-weight: 600;
+        animation: pulse-scale 2.5s ease-in-out infinite;
+        text-shadow: 0 2px 10px rgba(230, 57, 115, 0.5);
+        letter-spacing: 1px;
+      }
+
+      @keyframes pulse-scale {
+        0%, 100% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 24px;
+        }
+        p {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="hero"></div>
+
+      <div class="content">
+        <div id="main">
+          <h1>Will you be my Valentine?</h1>
+          <p id="text">
+            In a world full of moments, you are the one I want to keep forever.
+          </p>
+
+          <div class="buttons">
+            <button class="btn yes" onclick="yesClicked()">
+              <svg class="heart" viewBox="0 0 24 24">
+                <path
+                  d="M12 21s-8-5.4-8-10.5S7.6 2 12 6.1 20 2 20 10.5 12 21 12 21z"
+                />
+              </svg>
+              Yes
+            </button>
+
+            <button class="btn no" id="noBtn" onclick="noClicked()">No</button>
+          </div>
+        </div>
+
+        <div id="response" class="message"></div>
+      </div>
+    </div>
+
+    <script>
+      let noCount = 0;
+
+      /* Falling petals */
+      setInterval(() => {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.animationDuration = 4 + Math.random() * 4 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 8000);
+      }, 500);
+
+      function yesClicked() {
+        document.getElementById("main").style.display = "none";
+        const r = document.getElementById("response");
+        r.style.display = "block";
+        r.innerHTML = `
+    <div class="gap-message">✨ i love you my hubby ✨</div>
+    <div class="result-image" style="background-image:url('image1.jpg')"></div>
+    <h1>My Heart Is Yours 💖</h1>
+    <p>
+      Thank you for choosing love,  
+      for choosing me.
+    </p>
+    <div class="poem">
+      "Some souls meet and feel like home.<br>
+      You are mine."
+    </div>
+  `;
+        
+        /* Floating love text */
+        const container = document.querySelector(".message");
+        setInterval(() => {
+          const l = document.createElement("div");
+          l.className = "love-float";
+          l.innerText = "❤️";
+          l.style.left = Math.random() * 100 + "%";
+          l.style.animationDuration = 3 + Math.random() * 2 + "s";
+          container.appendChild(l);
+          setTimeout(() => l.remove(), 5000);
+        }, 300);
+      }
+
+      function noClicked() {
+        noCount++;
+        const t = document.getElementById("text");
+        const n = document.getElementById("noBtn");
+
+        if (noCount === 1) {
+          t.innerText = "Are you sure? My heart believes in us…";
+          t.style.color = "blue";
+        } else if (noCount === 2) {
+          t.innerText = "I'm really crying now 😢";
+          t.style.color = "blue";
+        } else if (noCount === 3) {
+          t.innerText = "You're breaking my heart 💔";
+          t.style.color = "blue";
+          document.querySelector(".hero").style.backgroundImage =
+            "url('image3.jpeg')";
+        } else {
+          n.style.transform = `translate(${Math.random() * 180 - 90}px,${
+            Math.random() * 180 - 90
+          }px)`;
+        }
+      }
+    </script>
+  </body>
+</html>
